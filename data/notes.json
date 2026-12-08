@@ -1,0 +1,64 @@
+{
+  "purdue_weekday_weekend": [
+    {
+      "era": "since",
+      "day": "weekday",
+      "games": 41,
+      "median": 3610
+    },
+    {
+      "era": "before",
+      "day": "weekday",
+      "games": 32,
+      "median": 5864
+    },
+    {
+      "era": "since",
+      "day": "weekend",
+      "games": 37,
+      "median": 5012
+    },
+    {
+      "era": "before",
+      "day": "weekend",
+      "games": 29,
+      "median": 6057
+    }
+  ],
+  "purdue_indiana": {
+    "indiana_avg": 10721,
+    "indiana_games": 5,
+    "other_median": 3814,
+    "seasons_biggest": 4,
+    "seasons": 5,
+    "ranks_among_home_games": [
+      1,
+      3,
+      4,
+      6,
+      7
+    ]
+  },
+  "iowa_road_2024": {
+    "games": 11,
+    "iowa_away": 13338,
+    "hosts_other": 5453
+  },
+  "iowa_sellouts": [
+    {
+      "season": 2024,
+      "sold_out": 14,
+      "games": 14
+    },
+    {
+      "season": 2025,
+      "sold_out": 12,
+      "games": 12
+    },
+    {
+      "season": 2026,
+      "sold_out": 12,
+      "games": 15
+    }
+  ]
+}
