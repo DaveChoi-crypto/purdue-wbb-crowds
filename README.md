@@ -7,7 +7,7 @@ A Streamlit dashboard on Big Ten women's basketball home attendance, 2016-17 to 
 - A map of all 18 Big Ten schools, sized by fans per home game (2018-19 or 2025-26)
 - Purdue's attendance rank by season, and its crowds against the Big Ten average
 - The change for every school, a grid to explore five measures, and a short "Where Purdue stands now" summary
-- My write-up next to the "WBB Record Expert", a chatbot (xAI Grok) that answers only from the dashboard's own table
+- My write-up next to the "WBB Record Expert", a chatbot (running on Groq) that answers only from the dashboard's own table
 
 ## Files
 
@@ -25,7 +25,7 @@ A Streamlit dashboard on Big Ten women's basketball home attendance, 2016-17 to 
 
 ```
 pip install -r requirements.txt
-cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # then paste your xAI key
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # then paste your Groq key
 streamlit run app.py
 ```
 
@@ -38,12 +38,12 @@ Without a key the chatbot shows an "offline" note and everything else still work
 3. Under Advanced settings, choose Python 3.13 (3.12 also works).
 4. In Secrets, paste:
    ```
-   XAI_API_KEY = "xai-..."
+   GROQ_API_KEY = "gsk_..."
    ```
-   Optional: `XAI_MODEL = "..."` if the default model name (`grok-4.7`) is not on your xAI account.
+   Optional: `GROQ_MODEL = "..."` to use a different model from console.groq.com/docs/models (default: `llama-3.3-70b-versatile`).
 5. Deploy. The `*.streamlit.app` link opens without a login.
 
-The chatbot is limited to 8 questions per visit, 300 per day for the whole app, and 450 tokens per answer. Setting a spending limit in the xAI console is still a good idea.
+The chatbot is limited to 8 questions per visit, 300 per day for the whole app, and 450 tokens per answer. Groq's own rate limits also apply to your key.
 
 ## Data notes
 

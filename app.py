@@ -600,7 +600,7 @@ with left:
                 unsafe_allow_html=True)
 with right:
     st.markdown(f"<div class='sub-h'>Ask the {chatbot.BOT_NAME}</div>"
-                "<div class='section-dek' style='font-size:0.9rem'>Powered by xAI Grok. It only uses "
+                "<div class='section-dek' style='font-size:0.9rem'>Powered by Groq. It only uses "
                 "the dashboard's data and can still make mistakes, so check the charts for anything "
                 "important.</div>", unsafe_allow_html=True)
     chatbot.render(df, season_label, GOLD)
@@ -628,4 +628,4 @@ st.download_button("Download the data (CSV)", DATA_FILE.read_bytes(),
 
 st.markdown("<div class='foot'>Source: NCAA Women's Basketball dataset (ESPN via SportsDataverse), "
             "provided for the Boiler Up Hammer Data Challenge 2026. School locations added by hand. "
-            "Built with Streamlit, Plotly and the xAI Grok API.</div>", unsafe_allow_html=True)
+            "Built with Streamlit, Plotly and the Groq API.</div>", unsafe_allow_html=True)

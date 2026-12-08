@@ -1,6 +1,6 @@
-"""The chatbot section: answers questions about the dashboard data with the xAI Grok API.
+"""The chatbot section: answers questions about the dashboard data with the Groq API.
 
-The API key is read from Streamlit secrets (XAI_API_KEY) and is never stored in the repo.
+The API key is read from Streamlit secrets (GROQ_API_KEY) and is never stored in the repo.
 If the key is missing or the API fails, the rest of the dashboard keeps working.
 """
 import time
@@ -9,8 +9,8 @@ import pandas as pd
 import requests
 import streamlit as st
 
-API_URL = "https://api.x.ai/v1/chat/completions"
-DEFAULT_MODEL = "grok-4.7"
+API_URL = "https://api.groq.com/openai/v1/chat/completions"  # OpenAI-compatible
+DEFAULT_MODEL = "llama-3.3-70b-versatile"  # a production model on Groq; override with GROQ_MODEL
 
 BOT_NAME = "WBB Record Expert"
 MAX_QUESTIONS_PER_SESSION = 8      # per visitor (browser session)
@@ -74,9 +74,9 @@ Table (CSV):
 {table}"""
 
 
-def _ask_grok(messages: list) -> str:
-    key = st.secrets.get("XAI_API_KEY")
-    model = st.secrets.get("XAI_MODEL", DEFAULT_MODEL)
+def _ask_llm(messages: list) -> str:
+    key = st.secrets.get("GROQ_API_KEY")
+    model = st.secrets.get("GROQ_MODEL", DEFAULT_MODEL)
     resp = requests.post(
         API_URL,
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
@@ -90,7 +90,7 @@ def _ask_grok(messages: list) -> str:
 
 def _has_key() -> bool:
     try:
-        return bool(st.secrets.get("XAI_API_KEY"))
+        return bool(st.secrets.get("GROQ_API_KEY"))
     except Exception:  # no secrets file at all
         return False
 
@@ -143,7 +143,7 @@ def _render_inner(df: pd.DataFrame, season_label) -> None:
             messages = [{"role": "system", "content": _system_prompt(df, season_label)}] + history
             try:
                 with st.spinner("Checking the record book..."):
-                    answer = _ask_grok(messages)
+                    answer = _ask_llm(messages)
                 _daily_counter()["calls"] += 1
                 st.session_state.asked += 1
             except Exception:
