@@ -110,7 +110,7 @@ st.markdown(f"""
   header[data-testid="stHeader"], footer, #MainMenu, [data-testid="stToolbar"] {{ display: none; }}
   .block-container {{ max-width: 1180px; padding-top: 0; padding-bottom: 4rem; }}
   .st-key-hero {{ background: {INK}; border-radius: 0 0 22px 22px; padding: 44px 48px 28px;
-                  margin: 0 -1rem 20px; }}
+                  margin: 0 0 20px; }}
   .st-key-hero p, .st-key-hero label {{ color: #BDBDBD; }}
   .kicker {{ color: {GOLD_LIGHT}; font-size: 0.78rem; font-weight: 600;
              letter-spacing: 0.14em; text-transform: uppercase; }}
@@ -140,8 +140,8 @@ st.markdown(f"""
                   margin-top: 12px; }}
   .section-title {{ color: {INK}; font-size: 1.55rem; font-weight: 700; margin: 4px 0 4px;
                     letter-spacing: -0.01em; }}
-  .section-dek {{ color: {MUTED}; font-size: 1rem; margin-bottom: 6px; max-width: 800px; }}
-  .writeup {{ max-width: 760px; }}
+  .section-dek {{ color: {MUTED}; font-size: 1rem; margin-bottom: 6px; max-width: none; }}
+  .writeup {{ max-width: none; }}
   .writeup p {{ font-size: 1.04rem; line-height: 1.7; color: #2A2A2A; }}
   .method {{ background: #F7F6F2; border-radius: 14px; padding: 22px 24px; font-size: 0.9rem;
              color: #3A3A3A; line-height: 1.6; margin-bottom: 14px; }}
