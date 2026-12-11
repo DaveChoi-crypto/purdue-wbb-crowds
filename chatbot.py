@@ -31,6 +31,25 @@ TIMEOUT_SECONDS = 30
 SHORT_WAIT = 6                     # on a rate limit, wait and retry once if Groq asks for <= this
 
 NOTES = json.loads((Path(__file__).parent / "data" / "notes.json").read_text())
+GROUPS = json.loads((Path(__file__).parent / "data" / "groups.json").read_text())
+DRIVERS = json.loads((Path(__file__).parent / "data" / "drivers.json").read_text())
+
+
+def _model_block() -> str:
+    """Short facts from the k-means and game-day sections, so the bot can talk about them."""
+    by = {}
+    for s in GROUPS["schools"]:
+        by.setdefault(s["group"], []).append(s["team"])
+    groups = "; ".join(f"{g}: {', '.join(sorted(t))}" for g, t in by.items())
+    since = "; ".join(f"{e['feature']} {e['effect']:+.0%}" for e in DRIVERS["eras"]["since"]["effects"])
+    before = "; ".join(f"{e['feature']} {e['effect']:+.0%}" for e in DRIVERS["eras"]["before"]["effects"])
+    return (f"Model sections. k-means grouped schools by how their crowds moved after COVID (vs the league "
+            f"and vs their own pre-COVID level): {groups}. Every Took off school won at least 65% of games "
+            f"since 2022-23; Iowa and USC had national stars (Caitlin Clark, JuJu Watkins). "
+            f"A random forest predicted 2025-26 game crowds with R2 {DRIVERS['r2_holdout']} "
+            f"(last season's average alone: {DRIVERS['r2_baseline']}); the school's usual crowd mattered most. "
+            f"Compared with other games at the same school and season, since COVID: {since}. "
+            f"Before COVID: {before}.")
 COVID_YEAR, BASE_YEAR, LOW_YEAR, LAST_YEAR = 2021, 2019, 2022, 2026  # 2019 = the 2018-19 season
 
 EXAMPLES = [
@@ -172,7 +191,7 @@ def _seasons_in(text: str, seasons) -> list:
 
 def _system_prompt(df: pd.DataFrame, lab, question: str) -> str:
     teams = _schools_in(question) or ["Purdue"]
-    blocks = [_league_block(df, lab)]
+    blocks = [_league_block(df, lab), _model_block()]
     blocks += [_season_block(df, s, lab) for s in _seasons_in(question, df.season.unique())[:2]]
     for team in teams[:3]:
         blocks.append(_school_block(df, team, lab))

@@ -1,0 +1,148 @@
+{
+  "games": 846,
+  "train_games": 556,
+  "test_games": 290,
+  "rival_games": 33,
+  "r2_holdout": 0.71,
+  "r2_baseline": 0.47,
+  "mae_fans": 1220,
+  "importance": [
+    {
+      "feature": "School's usual crowd (last season's average)",
+      "share": 0.83
+    },
+    {
+      "feature": "Home team's win %",
+      "share": 0.07
+    },
+    {
+      "feature": "Weekend game",
+      "share": 0.049
+    },
+    {
+      "feature": "Conference game",
+      "share": 0.018
+    },
+    {
+      "feature": "Opponent's win %",
+      "share": 0.014
+    },
+    {
+      "feature": "Month",
+      "share": 0.007
+    },
+    {
+      "feature": "Ranked opponent",
+      "share": 0.005
+    },
+    {
+      "feature": "Home team ranked",
+      "share": 0.004
+    },
+    {
+      "feature": "In-state rival",
+      "share": 0.002
+    },
+    {
+      "feature": "Opponent has a top-25 scorer",
+      "share": 0.0
+    },
+    {
+      "feature": "Home team has a top-25 scorer",
+      "share": 0.0
+    }
+  ],
+  "school_season_share": 0.63,
+  "effects": [
+    {
+      "feature": "In-state rival",
+      "effect": 0.431,
+      "lo": 0.316,
+      "hi": 0.571
+    },
+    {
+      "feature": "Weekend game",
+      "effect": 0.249,
+      "lo": 0.211,
+      "hi": 0.3
+    },
+    {
+      "feature": "Conference game",
+      "effect": 0.22,
+      "lo": 0.174,
+      "hi": 0.276
+    },
+    {
+      "feature": "Ranked opponent",
+      "effect": 0.151,
+      "lo": 0.083,
+      "hi": 0.221
+    },
+    {
+      "feature": "Opponent has a top-25 scorer",
+      "effect": 0.128,
+      "lo": 0.055,
+      "hi": 0.22
+    }
+  ],
+  "eras": {
+    "before": {
+      "games": 1095,
+      "effects": [
+        {
+          "feature": "In-state rival",
+          "effect": 0.346,
+          "lo": 0.255,
+          "hi": 0.462
+        },
+        {
+          "feature": "Weekend game",
+          "effect": 0.254,
+          "lo": 0.21,
+          "hi": 0.297
+        },
+        {
+          "feature": "Conference game",
+          "effect": 0.251,
+          "lo": 0.206,
+          "hi": 0.297
+        },
+        {
+          "feature": "Opponent has a top-25 scorer",
+          "effect": 0.064,
+          "lo": 0.019,
+          "hi": 0.111
+        }
+      ]
+    },
+    "since": {
+      "games": 1381,
+      "effects": [
+        {
+          "feature": "In-state rival",
+          "effect": 0.489,
+          "lo": 0.342,
+          "hi": 0.644
+        },
+        {
+          "feature": "Weekend game",
+          "effect": 0.236,
+          "lo": 0.201,
+          "hi": 0.273
+        },
+        {
+          "feature": "Conference game",
+          "effect": 0.318,
+          "lo": 0.266,
+          "hi": 0.376
+        },
+        {
+          "feature": "Opponent has a top-25 scorer",
+          "effect": 0.146,
+          "lo": 0.085,
+          "hi": 0.217
+        }
+      ]
+    }
+  }
+}
